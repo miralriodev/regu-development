@@ -1,0 +1,52 @@
+<div class="home-container">
+  <header class="app-header">
+    <div class="header-content">
+      <h2 class="logo">Landing Page</h2>
+      <div class="header-actions">
+        <p-button label="Cerrar Sesión" icon="pi pi-sign-out" styleClass="p-button-text" (onClick)="logout()"></p-button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1>Welcome to Our Landing Page</h1>
+      <p class="hero-subtitle">A modern Angular application with PrimeNG components</p>
+      <div class="hero-buttons">
+        <p-button label="Get Started" icon="pi pi-arrow-right" styleClass="p-button-raised"></p-button>
+        <p-button label="Learn More" icon="pi pi-info-circle" styleClass="p-button-outlined"></p-button>
+      </div>
+    </div>
+  </section>
+
+  <p-divider></p-divider>
+
+  <section class="features-section">
+    <h2 class="section-title">Our Features</h2>
+    <div class="features-grid">
+      <p-card *ngFor="let feature of features" styleClass="feature-card">
+        <ng-template pTemplate="header">
+          <div class="feature-icon">
+            <i [class]="feature.icon"></i>
+          </div>
+        </ng-template>
+        <h3>{{ feature.title }}</h3>
+        <p>{{ feature.description }}</p>
+      </p-card>
+    </div>
+  </section>
+
+  <p-divider></p-divider>
+
+  <section class="cta-section">
+    <div class="cta-content">
+      <h2>Ready to Get Started?</h2>
+      <p>Join thousands of users who are already using our platform.</p>
+      <div class="cta-buttons">
+        <a [routerLink]="['/register']">
+          <p-button label="Sign Up Now" icon="pi pi-user-plus" styleClass="p-button-raised p-button-lg"></p-button>
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

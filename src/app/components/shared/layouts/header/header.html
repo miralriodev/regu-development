@@ -1,0 +1,20 @@
+<div class="header-container">
+  <div class="logo">
+    <h1>Landing Page</h1>
+  </div>
+  <p-menubar [model]="items">
+    <ng-template pTemplate="end">
+      <div class="auth-buttons" *ngIf="!isAuthenticated">
+        <a [routerLink]="['/login']" routerLinkActive="active">
+          <p-button label="Login" icon="pi pi-sign-in" styleClass="p-button-text"></p-button>
+        </a>
+        <a [routerLink]="['/register']" routerLinkActive="active">
+          <p-button label="Register" icon="pi pi-user-plus" styleClass="p-button-outlined"></p-button>
+        </a>
+      </div>
+      <div class="user-info" *ngIf="isAuthenticated && currentUser">
+        <p-button (click)="logout()" label="Logout" icon="pi pi-sign-out" styleClass="p-button-text"></p-button>
+      </div>
+    </ng-template>
+  </p-menubar>
+</div>
